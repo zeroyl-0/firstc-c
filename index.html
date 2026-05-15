@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>张明远 - 高级前端工程师 | 个人简历</title>
+<style>
+  /* ===== Reset & Base ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #334155;
+    line-height: 1.6;
+    background: #f8fafc;
+  }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* ===== Nav ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 16px 0;
+    transition: all 0.3s ease;
+  }
+  .nav.scrolled {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    padding: 12px 0;
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo { font-size: 1.4rem; font-weight: 700; color: #fff; transition: color 0.3s; }
+  .nav.scrolled .nav-logo { color: #1e293b; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: rgba(255,255,255,0.85); font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+  .nav.scrolled .nav-links a { color: #64748b; }
+  .nav-links a:hover { color: #6366f1; }
+  .nav.scrolled .nav-links a:hover { color: #6366f1; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all 0.3s; }
+  .nav.scrolled .hamburger span { background: #1e293b; }
+
+  /* ===== Section Common ===== */
+  section { padding: 100px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: 2rem; font-weight: 700; color: #1e293b;
+    text-align: center; margin-bottom: 8px;
+  }
+  .section-subtitle { text-align: center; color: #64748b; margin-bottom: 56px; font-size: 1.05rem; }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 40%, #6366f1 100%);
+    position: relative; overflow: hidden; padding-top: 80px;
+  }
+  .hero::before {
+    content: ''; position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%; top: -200px; right: -150px;
+  }
+  .hero::after {
+    content: ''; position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%);
+    border-radius: 50%; bottom: -100px; left: -100px;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero-content { max-width: 650px; }
+  .hero-greeting { color: #a5b4fc; font-size: 1.1rem; font-weight: 500; margin-bottom: 12px; }
+  .hero h1 { font-size: 3.5rem; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.2; }
+  .hero h2 { font-size: 1.5rem; font-weight: 500; color: #c7d2fe; margin-bottom: 24px; }
+  .hero p { color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-bottom: 40px; line-height: 1.7; max-width: 500px; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block; padding: 14px 36px;
+    background: #6366f1; color: #fff; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; border: none; cursor: pointer;
+    transition: all 0.3s; box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+  }
+  .btn-primary:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(99,102,241,0.5); }
+  .btn-outline {
+    display: inline-block; padding: 14px 36px;
+    background: transparent; color: #fff; border-radius: 50px;
+    font-weight: 600; font-size: 1rem; border: 2px solid rgba(255,255,255,0.4); cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* ===== About ===== */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-image {
+    display: flex; justify-content: center;
+  }
+  .about-image .avatar {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; color: #fff; box-shadow: 0 20px 40px rgba(99,102,241,0.2);
+  }
+  .about-text h3 { font-size: 1.6rem; color: #1e293b; margin-bottom: 16px; }
+  .about-text p { color: #64748b; margin-bottom: 24px; line-height: 1.8; }
+  .about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .about-info .info-item { display: flex; align-items: center; gap: 8px; color: #475569; font-size: 0.95rem; }
+  .about-info .info-label { font-weight: 600; color: #6366f1; }
+
+  /* ===== Skills ===== */
+  .skills { background: #fff; }
+  .skill-categories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .skill-category { background: #f8fafc; border-radius: 16px; padding: 32px; transition: transform 0.3s; }
+  .skill-category:hover { transform: translateY(-4px); }
+  .skill-category h3 { font-size: 1.15rem; color: #1e293b; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .skill-category h3 .icon { font-size: 1.5rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    padding: 6px 16px; background: #eef2ff; color: #6366f1;
+    border-radius: 50px; font-size: 0.88rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: #6366f1; color: #fff; }
+
+  /* ===== Experience & Education ===== */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+    width: 2px; background: #e2e8f0;
+  }
+  .timeline-item { position: relative; margin-bottom: 40px; }
+  .timeline-item::before {
+    content: ''; position: absolute; left: -33px; top: 4px;
+    width: 14px; height: 14px; background: #6366f1;
+    border-radius: 50%; border: 3px solid #eef2ff;
+  }
+  .timeline-item .year {
+    font-size: 0.85rem; font-weight: 600; color: #6366f1; margin-bottom: 4px;
+  }
+  .timeline-item h3 { font-size: 1.2rem; color: #1e293b; margin-bottom: 2px; }
+  .timeline-item .org { color: #64748b; font-weight: 500; margin-bottom: 8px; }
+  .timeline-item p { color: #64748b; line-height: 1.7; }
+
+  /* ===== Projects ===== */
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .project-card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    transition: all 0.3s; border: 1px solid #f1f5f9;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .project-card-image {
+    height: 180px;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; color: rgba(255,255,255,0.6);
+  }
+  .project-card:nth-child(2) .project-card-image { background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%); }
+  .project-card:nth-child(3) .project-card-image { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); }
+  .project-card-body { padding: 24px; }
+  .project-card-body h3 { font-size: 1.1rem; color: #1e293b; margin-bottom: 8px; }
+  .project-card-body p { color: #64748b; font-size: 0.93rem; line-height: 1.7; margin-bottom: 16px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-tag { padding: 3px 10px; background: #f1f5f9; color: #64748b; border-radius: 50px; font-size: 0.8rem; }
+
+  /* ===== Contact ===== */
+  .contact { background: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+  .contact-info h3 { font-size: 1.4rem; color: #1e293b; margin-bottom: 16px; }
+  .contact-info p { color: #64748b; margin-bottom: 32px; line-height: 1.7; }
+  .contact-items { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item { display: flex; align-items: center; gap: 12px; color: #475569; }
+  .contact-item .contact-icon {
+    width: 44px; height: 44px; background: #eef2ff; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-weight: 600; color: #1e293b; margin-bottom: 6px; font-size: 0.93rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 10px;
+    font-size: 1rem; font-family: inherit; color: #334155;
+    transition: border-color 0.2s; background: #f8fafc; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: #6366f1; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ===== Footer ===== */
+  footer { text-align: center; padding: 40px 24px; background: #1e293b; color: #94a3b8; font-size: 0.9rem; }
+
+  /* ===== Animations ===== */
+  .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .about-grid, .skill-categories, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+    .hero h2 { font-size: 1.2rem; }
+    section { padding: 70px 20px; }
+    .skill-categories { grid-template-columns: 1fr 1fr; }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(255,255,255,0.98); backdrop-filter: blur(10px);
+      flex-direction: column; padding: 24px; gap: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { color: #1e293b !important; }
+    .hamburger { display: flex; }
+    .hero h1 { font-size: 2rem; }
+    .hero { text-align: center; }
+    .hero-content { max-width: 100%; }
+    .hero p { max-width: 100%; }
+    .hero-btns { justify-content: center; }
+    .about-grid { gap: 32px; }
+    .about-image .avatar { width: 200px; height: 200px; font-size: 3.5rem; }
+    .skill-categories, .projects-grid { grid-template-columns: 1fr; }
+    .contact-grid { gap: 40px; }
+    .timeline { padding-left: 30px; }
+    .timeline-item::before { left: -23px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">MingYuan</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#projects">项目</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <p class="hero-greeting">👋 你好，我是</p>
+      <h1>张明远</h1>
+      <h2>高级前端工程师</h2>
+      <p>5 年 Web 开发经验，专注于构建高性能、用户体验优秀的前端应用。热爱开源，追求代码质量与工程化实践。</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">联系我</a>
+        <a href="#" class="btn-outline" onclick="alert('简历下载功能可在替换真实信息后部署')">下载简历 PDF</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">关于我</h2>
+    <p class="section-subtitle">了解我的背景与热情所在</p>
+    <div class="about-grid">
+      <div class="about-image fade-in">
+        <div class="avatar">👨‍💻</div>
+      </div>
+      <div class="about-text fade-in">
+        <h3>用代码创造价值的开发者</h3>
+        <p>我是一名来自上海的前端工程师，目前就职于某知名互联网公司。我热衷于将复杂的产品需求转化为简洁、直观的用户界面。在业余时间，我喜欢参与开源项目、写技术博客，以及探索新兴的 Web 技术。</p>
+        <div class="about-info">
+          <div class="info-item"><span class="info-label">📍</span> 上海，中国</div>
+          <div class="info-item"><span class="info-label">📧</span> zhangmingyuan@example.com</div>
+          <div class="info-item"><span class="info-label">🎂</span> 1996 年 5 月</div>
+          <div class="info-item"><span class="info-label">🎓</span> 计算机科学 硕士</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section class="skills" id="skills">
+  <div class="container">
+    <h2 class="section-title">专业技能</h2>
+    <p class="section-subtitle">多年积累的技术栈与工具链</p>
+    <div class="skill-categories">
+      <div class="skill-category fade-in">
+        <h3><span class="icon">🎨</span> 前端开发</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">TypeScript</span><span class="skill-tag">React</span><span class="skill-tag">Vue.js</span>
+          <span class="skill-tag">Next.js</span><span class="skill-tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <h3><span class="icon">⚙️</span> 后端 & 工具</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Node.js</span><span class="skill-tag">Express</span><span class="skill-tag">Python</span>
+          <span class="skill-tag">MySQL</span><span class="skill-tag">MongoDB</span><span class="skill-tag">Redis</span>
+          <span class="skill-tag">GraphQL</span><span class="skill-tag">RESTful API</span>
+        </div>
+      </div>
+      <div class="skill-category fade-in">
+        <h3><span class="icon">🛠</span> 工程化 & DevOps</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Git</span><span class="skill-tag">Webpack</span><span class="skill-tag">Vite</span>
+          <span class="skill-tag">Docker</span><span class="skill-tag">CI/CD</span><span class="skill-tag">Jest</span>
+          <span class="skill-tag">ESLint</span><span class="skill-tag">Nginx</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="container">
+    <h2 class="section-title">工作经历</h2>
+    <p class="section-subtitle">职业生涯的关键节点</p>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="year">2023.03 — 至今</div>
+        <h3>高级前端工程师</h3>
+        <div class="org">星辰科技 · 上海</div>
+        <p>负责公司核心 SaaS 产品的前端架构设计与开发。主导了从 Vue2 到 Vue3 + TypeScript 的技术栈升级，搭建了组件库和设计系统，显著提升了团队开发效率和产品一致性。</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="year">2021.06 — 2023.02</div>
+        <h3>前端工程师</h3>
+        <div class="org">云端网络 · 上海</div>
+        <p>参与电商平台的前端开发，负责商品详情、购物车、订单管理等核心模块。使用 React + TypeScript 重构了老旧的 jQuery 页面，页面加载速度提升 40%。</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="year">2020.07 — 2021.05</div>
+        <h3>初级前端开发</h3>
+        <div class="org">创新工坊 · 杭州</div>
+        <p>负责公司官网和内部管理系统的前端开发。学习并实践了响应式设计、前后端分离、Git 协作流程等基础工程化实践。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section>
+  <div class="container">
+    <h2 class="section-title">教育背景</h2>
+    <p class="section-subtitle">学术经历</p>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="year">2018.09 — 2020.06</div>
+        <h3>浙江大学</h3>
+        <div class="org">计算机科学与技术 · 硕士</div>
+        <p>研究方向为 Web 前端性能优化。在校期间发表 2 篇相关论文，参与实验室开源项目维护。</p>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="year">2014.09 — 2018.06</div>
+        <h3>武汉大学</h3>
+        <div class="org">软件工程 · 学士</div>
+        <p>GPA 3.8/4.0，获校级优秀毕业生。参加 ACM 程序设计竞赛并获得区域赛二等奖。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section class="skills" id="projects">
+  <div class="container">
+    <h2 class="section-title">项目经验</h2>
+    <p class="section-subtitle">一些代表性的工作成果</p>
+    <div class="projects-grid">
+      <div class="project-card fade-in">
+        <div class="project-card-image">📊</div>
+        <div class="project-card-body">
+          <h3>数据可视化 Dashboard</h3>
+          <p>基于 React + ECharts 构建的实时数据监控面板，支持自定义图表布局，服务 10 万+ 用户。</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span><span class="project-tag">ECharts</span><span class="project-tag">WebSocket</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-card-image">🛒</div>
+        <div class="project-card-body">
+          <h3>企业级电商平台</h3>
+          <p>参与搭建日活百万级的 B2C 电商平台前端，负责购物车与支付模块的性能优化。</p>
+          <div class="project-tags">
+            <span class="project-tag">Next.js</span><span class="project-tag">TypeScript</span><span class="project-tag">Redis</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card fade-in">
+        <div class="project-card-image">🎨</div>
+        <div class="project-card-body">
+          <h3>UI 组件库 Luna</h3>
+          <p>从零搭建的企业级 Vue3 组件库，包含 40+ 组件，配套完善的文档和使用指南。</p>
+          <div class="project-tags">
+            <span class="project-tag">Vue 3</span><span class="project-tag">TypeScript</span><span class="project-tag">Storybook</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title">联系我</h2>
+    <p class="section-subtitle">期待与你的交流</p>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <h3>保持联系</h3>
+        <p>如果你对我的经历感兴趣，或者想一起合作项目，欢迎随时联系我。我会尽快回复你的消息。</p>
+        <div class="contact-items">
+          <div class="contact-item"><span class="contact-icon">📧</span> zhangmingyuan@example.com</div>
+          <div class="contact-item"><span class="contact-icon">📱</span> +86 138-0000-1234</div>
+          <div class="contact-item"><span class="contact-icon">📍</span> 上海市浦东新区</div>
+          <div class="contact-item"><span class="contact-icon">🐙</span> github.com/mingyuan-example</div>
+        </div>
+      </div>
+      <form class="fade-in" onsubmit="event.preventDefault(); alert('此为示例页面，表单暂不可用。替换为真实信息后可正常使用。')">
+        <div class="form-group">
+          <label for="name">姓名</label>
+          <input type="text" id="name" placeholder="你的姓名">
+        </div>
+        <div class="form-group">
+          <label for="email">邮箱</label>
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="message">留言</label>
+          <textarea id="message" placeholder="你想对我说的话..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">发送消息</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 张明远. All Rights Reserved. 此页面为示例模板，请替换为真实信息。</p>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hamburger menu toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Scroll fade-in animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
